@@ -1,0 +1,211 @@
+@use 'variables';
+@use 'initial';
+@use 'mixins';
+@use 'card';
+@use 'footer';
+
+.main-container{
+    width: 375px;
+    margin: auto;
+    @include mixins.desktop-view;
+}
+.navbar{
+    display: flex;
+    justify-content: space-between;
+    padding: 24px 24px 0;
+    margin-bottom: 100px;
+    &__logo{
+        width: 80px;
+        height: 25px;
+        @include mixins.desktop-view(170px);
+    }
+    &__nav-container{
+        display: flex;
+        width: 167px;
+        font-size: 0.8em;
+        justify-content: space-between;
+        @include mixins.desktop-view(274px, unset, 1em);
+        li{
+            list-style: none;
+        }
+        a{
+            text-decoration: none;
+            &:hover{
+                color: variables.$BrightBlue;
+            }
+        }
+    }
+}
+
+
+.header{
+    padding: 0 24px 182px;
+
+    background: {
+        image: url(../images/bg-curve-mobile.svg);
+        repeat: no-repeat;
+        position-y: bottom;
+    }
+
+    @include mixins.sections-desktop-view(38px, true);
+
+    &__illustration{
+        width: 100%;
+        margin-bottom: 40px;
+        @include mixins.illustratio-desktop-view;
+    }
+    .header-content{
+        &__tittle{
+            font-size: 1.5em;
+            font-family: variables.$Headings-font;
+            text-align: center;
+            line-height: 35px;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+        &__description{
+            text-align: center;
+            font-size: 0.95em;
+            margin-bottom: 30px;
+        }
+        &__form{
+            @include mixins.form;
+        }   
+    }
+}
+@media(min-width: 1440px){
+    .header{
+        background-image: url(../images/bg-curve-desktop.svg);
+        height: 720px;
+        .header-content{
+            width: 590px;
+            &__tittle{
+                text-align: left;
+                font-size: 2.5em;
+                line-height: 60px;
+            }
+            &__description{
+                text-align: left;
+                font-size: 1.15em;
+            }
+            &__form{
+                flex-direction: row;
+                gap: 15px;
+                width: 540px;
+                height: 50px;
+            }
+            &__form input{
+                flex-grow: 1;
+            }
+        }
+    }
+}
+
+.details{
+    background-color: variables.$LightGrayishBlue;
+    height: 900px;
+    padding: 50px 24px 0;
+
+    @include mixins.sections-desktop-view(65px, true);
+
+    &__illustration{
+        width: 100%;
+        margin-bottom: 80px;
+        @include mixins.illustratio-desktop-view;
+    }
+    .details-content{
+        &__tittle{
+            font-size: 1.5em;
+            font-family: variables.$Headings-font;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        &__paragraph{
+            margin-bottom: 25px;
+            line-height: 20px;
+            font-size: 0.86em;
+        }
+        &__link{
+            display: block;
+            width: 100%;
+            text-align:center;
+            margin-bottom: 40px;
+            color: variables.$ModerateCyan;
+        }
+    }
+}
+@media (min-width: 1400px){
+    .details{
+        height: 677px;
+        &__illustration{
+            width: 550px;
+        }
+        .details-content{
+            height: 498px;
+            &__tittle{
+                text-align: left;
+                font-size: 2.5em;
+            }
+            &__paragraph{
+                width: 520px;
+                font-size: 1em;
+                line-height: 25px;
+            }
+            &__link{
+                text-align: left;
+                text-underline-offset: 4px;
+            }
+        }
+
+    }
+}
+
+
+.early-access{
+    background-color: variables.$DesaturatedBlue;
+    color: variables.$LightGray;
+    min-height: 300px;
+    padding: 58px 62px 69px 38px;
+    @include mixins.sections-desktop-view(244px);
+    &__tittle{
+        text-align: center;
+        margin-bottom: 28px;
+    }
+    &__description{
+        text-align: center;
+        font-size: 0.9em;
+        margin-bottom: 28px;
+    }
+    &__form{
+        @include mixins.form;
+    }
+}
+@media (min-width: 1440px){
+    .early-access{
+        &__tittle{
+            text-align: left;
+        }
+        &__description{
+            text-align: left;
+        }
+        &__form{
+            width: 650px;
+            input[type="submit"]{
+                width: 50%;
+                font-size: 0.8em;
+            }
+        }
+
+    }
+}
+
+
+.attribution {
+    margin: 40px 0;
+    font-size: 18px;
+    text-align: center;
+}
+
+.attribution a {
+    color: hsl(228, 45%, 44%);
+}
